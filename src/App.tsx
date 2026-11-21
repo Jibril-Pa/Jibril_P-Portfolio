@@ -1,24 +1,31 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 
-import Layout from "./Layout";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
+import Toolbar from "./components/Toolbar";
+import Experience from "./pages/Experience";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import Work from "./pages/Work";
+import Projects from "./pages/Projects";
+import Resume from "./pages/Resume";
 
 export default function App() {
+  const { pathname } = useLocation();
+
+  // A client-side route change keeps the old scroll position unless we reset it
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <BrowserRouter>
+    <>
       <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/work" element={<Work />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
+        <Route path="/" element={<Home />} />
+        <Route path="/experience" element={<Experience />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/resume" element={<Resume />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
-    </BrowserRouter>
+      <Toolbar />
+    </>
   );
 }
