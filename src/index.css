@@ -11,6 +11,35 @@
   --color-fg: #f1ebe2;
   --color-muted: #9fabbb;
   --color-accent: #f26b35;
+
+  /* Ayesha's birthday photo wall (/ayeshas-birthday) has its own warmer palette */
+  --font-party: "Fraunces", ui-serif, Georgia, serif;
+  --color-party-bg: #16111a;
+  --color-party-card: #201926;
+  --color-party-tile: #2c2333;
+  --color-party-muted: #b2a4ad;
+  --color-party-accent: #f4a259;
+  --color-party-ink: #2b1707;
+  --color-party-rose: #ec7a9b;
+  --animate-party-pop:
+    party-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.25), party-ring 6s ease-out forwards;
+
+  @keyframes party-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes party-ring {
+    0%,
+    60% {
+      box-shadow: 0 0 0 3px var(--color-party-accent);
+    }
+    100% {
+      box-shadow: 0 0 0 3px transparent;
+    }
+  }
 }
 
 /* In the base layer so utility classes can still override these */
