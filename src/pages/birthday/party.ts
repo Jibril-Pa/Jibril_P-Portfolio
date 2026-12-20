@@ -102,13 +102,21 @@ export function makePreview(file: File) {
   );
 }
 
+// Re-encoding a full-size photo takes a lot of memory, so only one photo is
+// re-encoded at a time, even while several are uploading
+let encoding: Promise<unknown> = Promise.resolve();
+
 export async function uploadPhoto(file: File, code: string, onProgress: (fraction: number) => void) {
-  const { photo, thumb } = await withImage(file, async (img) => ({
-    // 4096px keeps full detail from most phones and stays under iOS's canvas size limit
-    photo: await toJpeg(img, 4096 / longSide(img), 0.88),
-    // The wall's grid crops thumbnails square, so size them by their short side
-    thumb: await toJpeg(img, 600 / shortSide(img), 0.8),
-  }));
+  const encoded = encoding.then(() =>
+    withImage(file, async (img) => ({
+      // 4096px keeps full detail from most phones and stays under iOS's canvas size limit
+      photo: await toJpeg(img, 4096 / longSide(img), 0.88),
+      // The wall's grid crops thumbnails square, so size them by their short side
+      thumb: await toJpeg(img, 600 / shortSide(img), 0.8),
+    })),
+  );
+  encoding = encoded.catch(() => {});
+  const { photo, thumb } = await encoded;
 
   const res = await api("/api/birthday", {
     method: "POST",
